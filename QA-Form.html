@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CS Quality Audit Form – Elavate Superfoods</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F0F6FD;
+    --surface: #FFFFFF;
+    --surface2: #E6F1FB;
+    --brand: #0C447C;
+    --brand-light: #185FA5;
+    --accent: #378ADD;
+    --accent-light: #B5D4F4;
+    --text: #1A1A1A;
+    --text-muted: #4A6080;
+    --border: #B5D4F4;
+    --pass: #0F6E56;
+    --pass-bg: #E1F5EE;
+    --fail: #A32D2D;
+    --fail-bg: #FCEBEB;
+    --na: #4A6080;
+    --na-bg: #E6F1FB;
+    --shadow: 0 2px 16px rgba(12,68,124,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0 0 60px;
+  }
+
+  .header {
+    background: var(--brand);
+    color: white;
+    padding: 32px 48px 28px;
+  }
+  .header-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .brand-tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #85B7EB;
+    margin-bottom: 8px;
+  }
+  .header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    line-height: 1.15;
+    font-weight: 400;
+  }
+  .header h1 em {
+    font-style: italic;
+    color: #B5D4F4;
+  }
+  .score-badge {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(181,212,244,0.35);
+    border-radius: 12px;
+    padding: 16px 24px;
+    text-align: center;
+    min-width: 130px;
+  }
+  .score-badge .score-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 42px;
+    line-height: 1;
+    color: white;
+  }
+  .score-badge .score-label {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(181,212,244,0.8);
+    margin-top: 4px;
+  }
+  .score-badge .score-max {
+    font-size: 13px;
+    color: rgba(181,212,244,0.6);
+  }
+
+  .meta-bar {
+    background: var(--brand-light);
+    padding: 20px 48px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .meta-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    min-width: 160px;
+  }
+  .meta-field label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: rgba(181,212,244,0.75);
+  }
+  .meta-field input, .meta-field select {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(181,212,244,0.3);
+    border-radius: 6px;
+    padding: 8px 12px;
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border 0.2s;
+  }
+  .meta-field input::placeholder { color: rgba(181,212,244,0.45); }
+  .meta-field input:focus, .meta-field select:focus {
+    border-color: #85B7EB;
+  }
+  .meta-field select option { background: var(--brand); color: white; }
+
+  .content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 24px 0;
+  }
+
+  .section {
+    margin-bottom: 28px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .section-num {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--brand);
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--brand);
+  }
+  .section-weight {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--brand-light);
+    background: var(--accent-light);
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+
+  .criteria-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .criteria-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    padding: 18px 20px;
+    border-bottom: 1px solid #E6F1FB;
+    gap: 16px;
+    transition: background 0.15s;
+  }
+  .criteria-row:last-child { border-bottom: none; }
+  .criteria-row:hover { background: #F5F9FE; }
+
+  .criteria-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .criteria-desc {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .rating-group {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+    align-items: center;
+  }
+  .rating-btn {
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .rating-btn:hover { transform: translateY(-1px); }
+  .rating-btn.pass { border-color: var(--pass); color: var(--pass); }
+  .rating-btn.pass.active { background: var(--pass); color: white; }
+  .rating-btn.fail { border-color: var(--fail); color: var(--fail); }
+  .rating-btn.fail.active { background: var(--fail); color: white; }
+  .rating-btn.na { border-color: #85B7EB; color: var(--brand-light); }
+  .rating-btn.na.active { background: var(--accent); color: white; }
+
+  .notes-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+  .notes-section label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--brand-light);
+    margin-bottom: 10px;
+  }
+  .notes-section textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13.5px;
+    color: var(--text);
+    resize: vertical;
+    min-height: 90px;
+    outline: none;
+    transition: border 0.2s;
+    background: var(--bg);
+  }
+  .notes-section textarea:focus { border-color: var(--accent); }
+
+  .result-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .result-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .result-outcome {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--brand);
+  }
+  .result-outcome.fail-outcome { color: var(--fail); }
+  .result-outcome.pass-outcome { color: var(--pass); }
+
+  .progress-wrap { flex: 1; min-width: 200px; }
+  .progress-track {
+    height: 10px;
+    background: var(--accent-light);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--brand), var(--accent));
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+  .progress-pct {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
+
+  .submit-row {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+  }
+  .btn-ghost {
+    background: transparent;
+    border: 1.5px solid var(--border);
+    color: var(--text-muted);
+  }
+  .btn-ghost:hover { border-color: var(--brand); color: var(--brand); }
+  .btn-primary {
+    background: var(--brand);
+    color: white;
+  }
+  .btn-primary:hover { background: var(--brand-light); transform: translateY(-1px); }
+  .btn-accent {
+    background: var(--accent);
+    color: white;
+  }
+  .btn-accent:hover { background: var(--brand-light); transform: translateY(-1px); }
+
+  .audit-result {
+    display: none;
+    background: var(--surface);
+    border: 2px solid var(--brand);
+    border-radius: 12px;
+    padding: 28px;
+    margin-top: 16px;
+  }
+  .audit-result.visible { display: block; }
+  .audit-result h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--brand);
+    margin-bottom: 16px;
+  }
+
+  hr.divider { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+
+  @media (max-width: 600px) {
+    .header { padding: 24px 20px; }
+    .meta-bar { padding: 16px 20px; }
+    .content { padding: 24px 16px 0; }
+    .criteria-row { grid-template-columns: 1fr; }
+    .rating-group { justify-content: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div>
+      <div class="brand-tag">Elavate Superfoods</div>
+      <h1>Customer Support<br><em>Quality Audit Form</em></h1>
+    </div>
+    <div class="score-badge">
+      <div class="score-num" id="liveScore">—</div>
+      <div class="score-label">Score</div>
+      <div class="score-max" id="scoreMax">out of 0</div>
+    </div>
+  </div>
+</div>
+
+<div class="meta-bar">
+  <div class="meta-field">
+    <label>Agent Name</label>
+    <input type="text" placeholder="e.g. Sarah M." id="agentName">
+  </div>
+  <div class="meta-field">
+    <label>Ticket ID</label>
+    <input type="text" placeholder="e.g. #48291" id="ticketId">
+  </div>
+  <div class="meta-field">
+    <label>Auditor</label>
+    <input type="text" placeholder="e.g. Team Lead" id="auditorName">
+  </div>
+  <div class="meta-field">
+    <label>Date</label>
+    <input type="date" id="auditDate">
+  </div>
+  <div class="meta-field">
+    <label>Ticket Type</label>
+    <select id="ticketType">
+      <option value="">Select type…</option>
+      <option>Subscription Cancellation</option>
+      <option>Order Cancellation</option>
+      <option>Replacement / Exchange</option>
+      <option>Returns &amp; Refunds</option>
+      <option>90-Day Guarantee</option>
+      <option>Shipping &amp; Delivery</option>
+      <option>Sample Request</option>
+      <option>Referral Payout</option>
+      <option>Product Quality Complaint</option>
+      <option>Lifetime Discount</option>
+      <option>General Enquiry</option>
+      <option>Other</option>
+    </select>
+  </div>
+</div>
+
+<div class="content">
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <div class="section-title">Customer Understanding</div>
+      <div class="section-weight">Foundation</div>
+    </div>
+    <div class="criteria-card">
+      <div class="criteria-row">
+        <div class="criteria-info">
+          <div class="criteria-name">Issue Identified Correctly</div>
+          <div class="criteria-desc">Agent correctly identified the customer's core concern (cancellation, refund, replacement, delivery, etc.) before taking action.</div>
+        </div>
+        <div class="rating-group" data-key="issue_identified">
+          <button class="rating-btn pass" onclick="rate(this,'pass')">✓ Yes</button>
+          <button class="rating-btn fail" onclick="rate(this,'fail')">✗ No</button>
+          <button class="rating-btn na" onclick="rate(this,'na')">N/A</button>
+        </div>
+      </div>
+      <div class="criteria-row">
+        <div class="criteria-info">
+          <div class="criteria-name">All Concerns Addressed</div>
+          <div class="criteria-desc">Every point raised by the customer was acknowledged and responded to — no concerns left unaddressed.</div>
+        </div>
+        <div class="rating-group" data-key="all_concerns">
+          <button class="rating-btn pass" onclick="rate(this,'pass')">✓ Yes</button>
+          <button class="rating-btn fail" onclick="rate(this,'fail')">✗ No</button>
+          <button class="rating-btn na" onclick="rate(this,'na')">N/A</button>
+        </div>
+      </div>
+      <div class="criteria-row">
+        <div class="criteria-info">
+          <div class="criteria-name">No Unnecessary Repeat Contact</div>
+          <div class="criteria-desc">Customer was not made to repeat themselves. Previous ticket history was reviewed before replying.</div>
+        </div>
+        <div class="rating-group" data-key="no_repeat">
+          <button class="rating-btn pass" onclick="rate(this,'pass')">✓ Yes</button>
+          <button class="rating-btn fail" onclick="rate(this,'fail')">✗ No</button>
+          <button class="rating-btn na" onclick="rate(this,'na')">N/A</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <div class="section-title">Accuracy &amp; Investigation</div>
+      <div class="section-weight">Critical</div>
+    </div>
+    <div class="criteria-card">
+      <div class="criteria-row">
+        <div class="criteria-info">
+          <div class="criteria-name">Investigated Before Replying</div>
+          <div class="criteria-desc">Agent checked RichPanel, Shopify, and/or Loop before responding. No guessing or assumptions.</div>
+        </div>
+        <div class="rating-group" data-key="investigated">
+          <button class="rating-btn pass" onclick="rate(this,'pass')">✓ Yes</button>
+          <button class="rating-btn fail" onclick="rate(this,'fail')">✗ No</button>
+          <button class="rating-btn na" onclick="rate(this,'na')">N/A</button>
+        </div>
+      </div>
+      <div class="criteria-row">
+        <div class="criteria-info">
+          <div class="criteria-name">Information Given Was Accurate</div>
+          <div class="criteria-desc">Details shared with the customer (tracking, refund timelines, order status, policy) were correct and verified.</div>
+        </div>
+        <div class="rating-group" data-key="info_accurate">
+          <button class="rating-btn pass" onclick="rate(this,'pass')">✓ Yes</button>
+          <button class="rating-btn fail" onclick="rate(this,'fail')">✗ No</button>
+          <button class="rating-btn na" onclick="rate(this,'na')">N/A</button>
+        </div>
+      </div>
+      <div class="criteria-row">
+        <div class="criteria-info">
+          <div class="criteria-name">Duplicate Tickets Checked</div>
+          <div class="criteria-desc">Agent checked for duplicate tickets before replying and merged or handled accordingly.</div>
+        </div>
+        <div class="rating-group" data-key="duplicates_checked">
+          <button class="rating-btn pass" onclick="rate(this,'pass')">✓ Yes</button>
+          <button class="rating-btn fail" onclick="rate(this,'fail')">✗ No</button>
+          <button class="rating-btn na" onclick="rate(this,'na')">N/A</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <div class="section-title">Policy &amp; Process Compliance</div>
+      <div class="section-weight">Critical</div>
+    </div>
+    <div class="criteria-card">
+      <div class="criteria-row">
+        <div class="criteria-info">
+          <div class="criteria-name">Correct Action Taken</div>
+          <div class="criteria-desc">The right resolution was applied (cancel, refund, replacement, snooze, etc.) in line with the relevant SOP.</div>
+        </div>
+        <div class="rating-group" data-key="correct_action">
+          <button class="rating-btn pass" onclick="rate(this,'pass')">✓ Yes</button>
+          <button class="rating-btn fail" onclick="rate(this,'fail')">✗ No</button>
+          <button class="rating-btn na" onclick="rate(this,'na')">N/A</button>
+        </div>
+      </div>
+      <div class="criteria-row">
+        <div class="criteria-info">
+          <div class="criteria-name">3-Day Renewal Rule Followed</div>
+          <div class="criteria-desc">For cancellations, agent checked renewal date and cancelled immediately if within 3 days, or asked for reason if not.</div>
+        </div>
+        <div class="rating-group" data-key="three_day_rule">
+          <button class="rating-btn pass" onclick="rate(this,'pass')">✓ Yes</button>
+          <button class="rating-btn fail" onclick="rate(this,'fail')">✗ No</button>
+          <button class="rating-btn na" onclick="rate(this,'na')">N/A</button>
+        </div>
+      </div>
+      <div class="criteria-row">
+        <div class="criteria-info">
+          <div class="criteria-name">Correct Tools Used</div>
+          <div class="criteria-desc">Actions performed in the correct platform (Loop for subscriptions, Shopify for orders, Manual Order Sheet, Claims Sheet, etc.).</div>
+        </div>
+        <div class="rating-group" data-key="correct_tools">
+          <button class="rating-btn pass" onclick="rate(this,'pass')">✓ Yes</button>
+          <button class="rating-btn fail" onclick="rate(this,'fail')">✗ No</button>
+          <button class="rating-btn na" onclick="rate(this,'na')">N/A</button>
+        </div>
+      </div>
+      <div class="criteria-row">
+        <div class="criteria-info">
+          <div class="criteria-name">Refund/Return Policy Applied Correctly</div>
+          <div class="criteria-desc">Return address, shipping responsibility, refund eligibility, and return conditions were communicated and applied correctly.</div>
+        </div>
+        <div class="rating-group" data-key="refund_policy">
+          <button class="rating-btn pass" onclick="rate(this,'pass')">✓ Yes</button>
+          <button class="rating-btn fail" onclick="rate(this,'fail')">✗ No</button>
+          <button class="rating-btn na" onclick="rate(this,'na')">N/A</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <div class="section-title">Retention</div>
+      <div class="section-weight">Revenue Impact</div>
+    </div>
+    <div class="criteria-card">
+      <div class="criteria-row">
+        <div class="criteria-info">
+          <div class="criteria-name">Retention Attempted (When Appropriate)</div>
+          <div class="criteria-desc">Agent made a save attempt before cancelling — offering a relevant solution (discount, reschedule, exchange) matched to the customer's reason.</div>
+        </div>
+        <div class="rating-group" data-key="retention_attempted">
+          <button class="rating-btn pass" onclick="rate(this,'pass')">✓ Yes</button>
+          <button class="rating-btn fail" onclick="rate(this,'fail')">✗ No</button>
+          <button class="rating-btn na" onclick="rate(this,'na')">N/A</button>
+        </div>
+      </div>
+      <div class="criteria-row">
+        <div class="criteria-info">
+          <div class="criteria-name">Retention Offer Was Relevant</div>
+          <div class="criteria-desc">Offer matched the reason (cost → discount, stock → reschedule, taste → exchange). Not a generic or mismatched offer.</div>
+        </div>
+        <div class="rating-group" data-key="retention_relevant">
+          <button class="rating-btn pass" onclick="rate(this,'pass')">✓ Yes</button>
+          <button class="rating-btn fail" onclick="rate(this,'fail')">✗ No</button>
+          <button class="rating-btn na" onclick="rate(this,'na')">N/A</button>
+        </div>
+      </div>
+      <div class="criteria-row">
+        <div class="criteria-info">
+          <div class="criteria-name">Retention Not Pushed When Inappropriate</div>
+          <div class="criteria-desc">Agent did not attempt retention in cases of medical concerns, legal threats, high escalation, or loyal customers requesting smooth exit.</div>
+        </div>
+        <div class="rating-group" data-key="retention_not_pushed">
+          <button class="rating-btn pass" onclick="rate(this,'pass')">✓ Yes</button>
+          <button class="rating-btn fail" onclick="rate(this,'fail')">✗ No</button>
+          <button class="rating-btn na" onclick="rate(this,'na')">N/A</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <div class="section-title">Tone &amp; Personalisation</div>
+      <div class="section-weight">Experience</div>
+    </div>
+    <div class="criteria-card">
+      <div class="criteria-row">
+        <div class="criteria-info">
+          <div class="criteria-name">Warm &amp; Professional Tone (Elavate Voice)</div>
+          <div class="criteria-desc">Response was warm, empathetic, and human — not robotic or scripted. Reflected the Elavate brand voice.</div>
+        </div>
+        <div class="rating-group" data-key="tone_warm">
+          <button class="rating-btn pass" onclick="rate(this,'pass')">✓ Yes</button>
+          <button class="rating-btn fail" onclick="rate(this,'fail')">✗ No</button>
+          <button class="rating-btn na" onclick="rate(this,'na')">N/A</button>
+        </div>
+      </div>
+      <div class="criteria-row">
+        <div class="criteria-info">
+          <div class="criteria-name">Personalised Response</div>
+          <div class="criteria-desc">Agent used the customer's name, referenced their specific situation, and avoided copy-paste generic replies.</div>
+        </div>
+        <div class="rating-group" data-key="personalised">
+          <button class="rating-btn pass" onclick="rate(this,'pass')">✓ Yes</button>
+          <button class="rating-btn fail" onclick="rate(this,'fail')">✗ No</button>
+          <button class="rating-btn na" onclick="rate(this,'na')">N/A</button>
+        </div>
+      </div>
+      <div class="criteria-row">
+        <div class="criteria-info">
+          <div class="criteria-name">Empathy Shown in Difficult Situations</div>
+          <div class="criteria-desc">For frustrated, emotional, or escalated customers — agent responded with empathy and de-escalated appropriately.</div>
+        </div>
+        <div class="rating-group" data-key="empathy">
+          <button class="rating-btn pass" onclick="rate(this,'pass')">✓ Yes</button>
+          <button class="rating-btn fail" onclick="rate(this,'fail')">✗ No</button>
+          <button class="rating-btn na" onclick="rate(this,'na')">N/A</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">6</div>
+      <div class="section-title">Structure &amp; Clarity</div>
+      <div class="section-weight">Communication</div>
+    </div>
+    <div class="criteria-card">
+      <div class="criteria-row">
+        <div class="criteria-info">
+          <div class="criteria-name">Response Was Clear &amp; Complete</div>
+          <div class="criteria-desc">The reply fully addressed the issue with clear next steps, correct expectations (timelines, tracking, refunds), and no ambiguity.</div>
+        </div>
+        <div class="rating-group" data-key="clear_complete">
+          <button class="rating-btn pass" onclick="rate(this,'pass')">✓ Yes</button>
+          <button class="rating-btn fail" onclick="rate(this,'fail')">✗ No</button>
+          <button class="rating-btn na" onclick="rate(this,'na')">N/A</button>
+        </div>
+      </div>
+      <div class="criteria-row">
+        <div class="criteria-info">
+          <div class="criteria-name">Correct Expectations Set</div>
+          <div class="criteria-desc">Timelines, refund windows, delivery estimates, and next steps were communicated accurately without overpromising.</div>
+        </div>
+        <div class="rating-group" data-key="expectations_set">
+          <button class="rating-btn pass" onclick="rate(this,'pass')">✓ Yes</button>
+          <button class="rating-btn fail" onclick="rate(this,'fail')">✗ No</button>
+          <button class="rating-btn na" onclick="rate(this,'na')">N/A</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">7</div>
+      <div class="section-title">Ticket Organisation &amp; Closure</div>
+      <div class="section-weight">Operations</div>
+    </div>
+    <div class="criteria-card">
+      <div class="criteria-row">
+        <div class="criteria-info">
+          <div class="criteria-name">Correct Close / Snooze / Skip-CSAT Applied</div>
+          <div class="criteria-desc">Ticket was closed, snoozed, or tagged correctly based on the situation. No premature closure or missed follow-ups.</div>
+        </div>
+        <div class="rating-group" data-key="close_correct">
+          <button class="rating-btn pass" onclick="rate(this,'pass')">✓ Yes</button>
+          <button class="rating-btn fail" onclick="rate(this,'fail')">✗ No</button>
+          <button class="rating-btn na" onclick="rate(this,'na')">N/A</button>
+        </div>
+      </div>
+      <div class="criteria-row">
+        <div class="criteria-info">
+          <div class="criteria-name">Tags &amp; Internal Notes Added</div>
+          <div class="criteria-desc">Correct tags applied, internal notes added where needed, and ticket assigned to the correct agent.</div>
+        </div>
+        <div class="rating-group" data-key="tags_notes">
+          <button class="rating-btn pass" onclick="rate(this,'pass')">✓ Yes</button>
+          <button class="rating-btn fail" onclick="rate(this,'fail')">✗ No</button>
+          <button class="rating-btn na" onclick="rate(this,'na')">N/A</button>
+        </div>
+      </div>
+      <div class="criteria-row">
+        <div class="criteria-info">
+          <div class="criteria-name">Snooze Used for Samples &amp; Cancellations</div>
+          <div class="criteria-desc">Samples snoozed for 7-day follow-up. Cancellations snoozed 2–3 days to confirm subscription is cancelled.</div>
+        </div>
+        <div class="rating-group" data-key="snooze_used">
+          <button class="rating-btn pass" onclick="rate(this,'pass')">✓ Yes</button>
+          <button class="rating-btn fail" onclick="rate(this,'fail')">✗ No</button>
+          <button class="rating-btn na" onclick="rate(this,'na')">N/A</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">8</div>
+      <div class="section-title">Data Accuracy</div>
+      <div class="section-weight">Operational</div>
+    </div>
+    <div class="criteria-card">
+      <div class="criteria-row">
+        <div class="criteria-info">
+          <div class="criteria-name">Manual Order Sheet Completed Accurately</div>
+          <div class="criteria-desc">Address verified via Royal Mail Address Verifier, correct country selected, all fields filled accurately before submission.</div>
+        </div>
+        <div class="rating-group" data-key="manual_order_accurate">
+          <button class="rating-btn pass" onclick="rate(this,'pass')">✓ Yes</button>
+          <button class="rating-btn fail" onclick="rate(this,'fail')">✗ No</button>
+          <button class="rating-btn na" onclick="rate(this,'na')">N/A</button>
+        </div>
+      </div>
+      <div class="criteria-row">
+        <div class="criteria-info">
+          <div class="criteria-name">Claims Sheet Updated (If Applicable)</div>
+          <div class="criteria-desc">Unfulfilled cancelled orders were added to the Claims Sheet to prevent accidental shipment via ShipStation.</div>
+        </div>
+        <div class="rating-group" data-key="claims_sheet">
+          <button class="rating-btn pass" onclick="rate(this,'pass')">✓ Yes</button>
+          <button class="rating-btn fail" onclick="rate(this,'fail')">✗ No</button>
+          <button class="rating-btn na" onclick="rate(this,'na')">N/A</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="result-bar">
+      <div>
+        <div class="result-label">Overall Result</div>
+        <div class="result-outcome" id="overallOutcome">—</div>
+      </div>
+      <div class="progress-wrap">
+        <div class="result-label">Pass Rate</div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-pct" id="progressPct">Rate all criteria to see score</div>
+      </div>
+      <div>
+        <div class="result-label">Score</div>
+        <div style="font-family:'DM Serif Display',serif;font-size:28px;color:var(--brand)" id="scoreDisplay">—</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">✎</div>
+      <div class="section-title">Coaching Notes</div>
+    </div>
+    <div class="notes-section">
+      <label>What went well</label>
+      <textarea id="noteWell" placeholder="Describe what the agent handled effectively…"></textarea>
+      <br><br>
+      <label>Areas for improvement</label>
+      <textarea id="noteImprove" placeholder="Describe specific gaps and what should be done differently…"></textarea>
+      <br><br>
+      <label>Action items / commitments</label>
+      <textarea id="noteAction" placeholder="List agreed next steps or coaching focus areas…"></textarea>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="submit-row">
+      <button class="btn btn-ghost" onclick="resetForm()">↺ Reset Form</button>
+      <button class="btn btn-accent" onclick="generateSummary()">Generate Summary</button>
+      <button class="btn btn-primary" onclick="window.print()">⎙ Print / Save PDF</button>
+    </div>
+  </div>
+
+  <div class="audit-result" id="auditResult">
+    <h3>Audit Summary</h3>
+    <div id="summaryContent"></div>
+  </div>
+
+</div>
+
+<script>
+  const ratings = {};
+  document.getElementById('auditDate').valueAsDate = new Date();
+
+  function rate(btn, val) {
+    const group = btn.closest('.rating-group');
+    const key = group.dataset.key;
+    group.querySelectorAll('.rating-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    ratings[key] = val;
+    updateScore();
+  }
+
+  function updateScore() {
+    const vals = Object.values(ratings);
+    const allRated = vals.length;
+    const passed = vals.filter(v => v === 'pass' || v === 'na').length;
+    const naCount = vals.filter(v => v === 'na').length;
+    const total = allRated;
+
+    if (total === 0) {
+      document.getElementById('liveScore').textContent = '—';
+      document.getElementById('scoreMax').textContent = 'out of 0';
+      document.getElementById('overallOutcome').textContent = '—';
+      document.getElementById('overallOutcome').className = 'result-outcome';
+      document.getElementById('progressFill').style.width = '0%';
+      document.getElementById('progressPct').textContent = 'Rate all criteria to see score';
+      document.getElementById('scoreDisplay').textContent = '—';
+      return;
+    }
+
+    const pct = Math.round((passed / total) * 100);
+    document.getElementById('liveScore').textContent = pct + '%';
+    document.getElementById('scoreMax').textContent = passed + ' / ' + total + ' criteria';
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressPct').textContent = pct + '% score (' + naCount + ' N/A — counted as Yes)';
+    document.getElementById('scoreDisplay').textContent = passed + '/' + total;
+
+    const outcome = document.getElementById('overallOutcome');
+    if (pct >= 85) {
+      outcome.textContent = '✓ Pass';
+      outcome.className = 'result-outcome pass-outcome';
+      document.getElementById('progressFill').style.background = 'linear-gradient(90deg, #0F6E56, #1D9E75)';
+    } else if (pct >= 70) {
+      outcome.textContent = '⚠ Needs Improvement';
+      outcome.className = 'result-outcome';
+      outcome.style.color = '#185FA5';
+      document.getElementById('progressFill').style.background = 'linear-gradient(90deg, #185FA5, #378ADD)';
+    } else {
+      outcome.textContent = '✗ Fail';
+      outcome.className = 'result-outcome fail-outcome';
+      document.getElementById('progressFill').style.background = 'linear-gradient(90deg, #A32D2D, #E24B4A)';
+    }
+  }
+
+  const criteriaLabels = {
+    issue_identified: 'Issue Identified Correctly',
+    all_concerns: 'All Concerns Addressed',
+    no_repeat: 'No Unnecessary Repeat Contact',
+    investigated: 'Investigated Before Replying',
+    info_accurate: 'Information Given Was Accurate',
+    duplicates_checked: 'Duplicate Tickets Checked',
+    correct_action: 'Correct Action Taken',
+    three_day_rule: '3-Day Renewal Rule Followed',
+    correct_tools: 'Correct Tools Used',
+    refund_policy: 'Refund/Return Policy Applied Correctly',
+    retention_attempted: 'Retention Attempted (When Appropriate)',
+    retention_relevant: 'Retention Offer Was Relevant',
+    retention_not_pushed: 'Retention Not Pushed When Inappropriate',
+    tone_warm: 'Warm & Professional Tone',
+    personalised: 'Personalised Response',
+    empathy: 'Empathy Shown in Difficult Situations',
+    clear_complete: 'Response Was Clear & Complete',
+    expectations_set: 'Correct Expectations Set',
+    close_correct: 'Correct Close / Snooze / Skip-CSAT Applied',
+    tags_notes: 'Tags & Internal Notes Added',
+    snooze_used: 'Snooze Used Correctly',
+    manual_order_accurate: 'Manual Order Sheet Completed Accurately',
+    claims_sheet: 'Claims Sheet Updated'
+  };
+
+  function generateSummary() {
+    const agent = document.getElementById('agentName').value || '—';
+    const ticket = document.getElementById('ticketId').value || '—';
+    const auditor = document.getElementById('auditorName').value || '—';
+    const date = document.getElementById('auditDate').value || '—';
+    const type = document.getElementById('ticketType').value || '—';
+    const noteWell = document.getElementById('noteWell').value;
+    const noteImprove = document.getElementById('noteImprove').value;
+    const noteAction = document.getElementById('noteAction').value;
+
+    const vals = Object.values(ratings);
+    const allRated = vals.length;
+    const passed = vals.filter(v => v === 'pass' || v === 'na').length;
+    const naCount = vals.filter(v => v === 'na').length;
+    const pct = allRated ? Math.round((passed / allRated) * 100) : 0;
+
+    let failItems = [];
+    for (const [key, val] of Object.entries(ratings)) {
+      if (val === 'fail') failItems.push(criteriaLabels[key] || key);
+    }
+
+    const scoreBg = pct >= 85 ? '#E1F5EE' : pct >= 70 ? '#E6F1FB' : '#FCEBEB';
+
+    let html = `
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-bottom:20px;">
+        <div style="padding:10px 14px;background:#E6F1FB;border-radius:8px;font-size:13px;"><strong style="display:block;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#185FA5;margin-bottom:4px;">Agent</strong>${agent}</div>
+        <div style="padding:10px 14px;background:#E6F1FB;border-radius:8px;font-size:13px;"><strong style="display:block;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#185FA5;margin-bottom:4px;">Ticket ID</strong>${ticket}</div>
+        <div style="padding:10px 14px;background:#E6F1FB;border-radius:8px;font-size:13px;"><strong style="display:block;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#185FA5;margin-bottom:4px;">Type</strong>${type}</div>
+        <div style="padding:10px 14px;background:#E6F1FB;border-radius:8px;font-size:13px;"><strong style="display:block;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#185FA5;margin-bottom:4px;">Auditor</strong>${auditor}</div>
+        <div style="padding:10px 14px;background:#E6F1FB;border-radius:8px;font-size:13px;"><strong style="display:block;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#185FA5;margin-bottom:4px;">Date</strong>${date}</div>
+        <div style="padding:10px 14px;background:${scoreBg};border-radius:8px;font-size:13px;"><strong style="display:block;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#185FA5;margin-bottom:4px;">Score</strong>${passed}/${allRated} (${pct}%) — ${naCount} N/A</div>
+      </div>
+    `;
+
+    if (failItems.length > 0) {
+      html += `<div style="margin-bottom:16px;"><div style="font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#A32D2D;margin-bottom:8px;">Failed Criteria</div><div style="display:flex;flex-wrap:wrap;gap:8px;">`;
+      failItems.forEach(f => {
+        html += `<span style="background:#FCEBEB;color:#A32D2D;padding:5px 10px;border-radius:6px;font-size:12.5px;">✗ ${f}</span>`;
+      });
+      html += `</div></div>`;
+    }
+
+    if (noteWell) html += `<div style="margin-bottom:12px;"><div style="font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#0F6E56;margin-bottom:6px;">What Went Well</div><div style="font-size:13.5px;color:#1A1A1A;line-height:1.6;">${noteWell}</div></div>`;
+    if (noteImprove) html += `<div style="margin-bottom:12px;"><div style="font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#185FA5;margin-bottom:6px;">Areas for Improvement</div><div style="font-size:13.5px;color:#1A1A1A;line-height:1.6;">${noteImprove}</div></div>`;
+    if (noteAction) html += `<div style="margin-bottom:12px;"><div style="font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#0C447C;margin-bottom:6px;">Action Items</div><div style="font-size:13.5px;color:#1A1A1A;line-height:1.6;">${noteAction}</div></div>`;
+
+    document.getElementById('summaryContent').innerHTML = html;
+    document.getElementById('auditResult').classList.add('visible');
+    document.getElementById('auditResult').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  function resetForm() {
+    if (!confirm('Reset all ratings and notes?')) return;
+    document.querySelectorAll('.rating-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('textarea').forEach(t => t.value = '');
+    for (const k in ratings) delete ratings[k];
+    document.getElementById('auditResult').classList.remove('visible');
+    updateScore();
+  }
+</script>
+</body>
+</html>
